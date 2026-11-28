@@ -1,0 +1,8 @@
+-- A line comment
+-- | A documentation comment
+{- A block comment
+   {- with a nested comment -}
+   that ends here -}
+x = 1 -- trailing comment
+(-->) a b = a
+y = a --> b

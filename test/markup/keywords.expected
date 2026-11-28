@@ -1,0 +1,27 @@
+<span class="hljs-keyword">module</span> Main (<span class="hljs-title">main</span>, <span class="hljs-type">Shape(..)</span>, <span class="hljs-title">area</span>) <span class="hljs-keyword">where</span>
+
+<span class="hljs-keyword">import</span> Prelude
+<span class="hljs-keyword">import</span> Data.Maybe (<span class="hljs-type">Maybe(..)</span>, <span class="hljs-title">fromMaybe</span>)
+<span class="hljs-keyword">import</span> Data.Map <span class="hljs-keyword">as</span> Map
+<span class="hljs-keyword">import</span> Data.Array <span class="hljs-keyword">hiding</span> (<span class="hljs-title">head</span>)
+
+<span class="hljs-title">main</span> :: <span class="hljs-type">Effect</span> <span class="hljs-type">Unit</span>
+<span class="hljs-title">main</span> = <span class="hljs-keyword">do</span>
+  <span class="hljs-keyword">let</span> x = <span class="hljs-number">1</span>
+  y &lt;- pure <span class="hljs-number">2</span>
+  log $ <span class="hljs-keyword">if</span> x &gt; y <span class="hljs-keyword">then</span> <span class="hljs-string">&quot;bigger&quot;</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;smaller&quot;</span>
+
+<span class="hljs-title">sumBoth</span> :: <span class="hljs-keyword">forall</span> f. <span class="hljs-type">Apply</span> f =&gt; f <span class="hljs-type">Int</span> -&gt; f <span class="hljs-type">Int</span> -&gt; f <span class="hljs-type">Int</span>
+<span class="hljs-title">sumBoth</span> a b = <span class="hljs-keyword">ado</span>
+  x &lt;- a
+  y &lt;- b
+  <span class="hljs-keyword">in</span> x + y
+
+<span class="hljs-title">describe</span> :: <span class="hljs-type">Int</span> -&gt; <span class="hljs-type">String</span>
+<span class="hljs-title">describe</span> n = <span class="hljs-keyword">case</span> n <span class="hljs-keyword">of</span>
+  <span class="hljs-number">0</span> -&gt; <span class="hljs-string">&quot;zero&quot;</span>
+  _ | n &lt; <span class="hljs-number">0</span> -&gt; <span class="hljs-string">&quot;negative&quot;</span>
+    | otherwise -&gt; <span class="hljs-string">&quot;positive&quot;</span>
+  <span class="hljs-keyword">where</span>
+    unused = <span class="hljs-literal">true</span> &amp;&amp; not <span class="hljs-literal">false</span>
+<span class="hljs-title">id</span> :: <span class="hljs-keyword">∀</span> a. a -&gt; a

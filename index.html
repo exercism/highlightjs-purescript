@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PureScript playground</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  </head>
+  <body>
+    <pre><code class="language-purescript">
+data Shape = Circle Number | Rectangle Number Number
+
+newtype Name = Name String
+
+type Point = { x :: Number, y :: Number }
+
+derive instance eqShape :: Eq Shape
+derive newtype instance showName :: Show Name
+derive instance Ord Shape
+
+class Container f where
+  empty :: forall a. f a
+
+instance showShape :: Show Shape where
+  show (Circle r) = "Circle " &lt;&gt; show r
+  show _ = "Rectangle"
+
+else instance fallback :: Show a =&gt; Pretty a where
+  pretty = show
+
+foreign import data Window :: Type
+foreign import alert :: String -&gt; Effect Unit
+
+infixl 4 applyFlipped as &lt;#&gt;
+infixr 5 type Tuple as /\
+
+type role Proxy phantom
+
+origin :: { x :: Int, y :: Int }
+origin = { x: 0, y: 0 }
+
+moved = origin { x = 5 }
+
+getX :: forall r. { x :: Int | r } -&gt; Int
+getX = _.x
+
+nested = { outer: { inner: "value" }, "quoted label": 1 }
+
+compare' a b = a.x == b.x &amp;&amp; { x: a.x == b.x }.x
+
+greeting = "Hello, World!"
+escaped = "Tab\tquote\" backslash\\ and \x1F600"
+gap = "a long string \
+      \continued here"
+raw = """
+  Raw "quotes" and \n stay as they are.
+  """
+chars = ['a', '\n', '\'', '\x41', ' ']
+go' 'a' = 'b'
+go'' x = x
+</code></pre>
+    <script type="module">
+      import setupPureScript from "./src/purescript.ts";
+      hljs.registerLanguage("purescript", setupPureScript);
+      hljs.highlightAll();
+    </script>
+  </body>
+</html>

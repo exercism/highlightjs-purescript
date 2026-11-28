@@ -1,0 +1,27 @@
+data Shape = Circle Number | Rectangle Number Number
+
+newtype Name = Name String
+
+type Point = { x :: Number, y :: Number }
+
+derive instance eqShape :: Eq Shape
+derive newtype instance showName :: Show Name
+derive instance Ord Shape
+
+class Container f where
+  empty :: forall a. f a
+
+instance showShape :: Show Shape where
+  show (Circle r) = "Circle " <> show r
+  show _ = "Rectangle"
+
+else instance fallback :: Show a => Pretty a where
+  pretty = show
+
+foreign import data Window :: Type
+foreign import alert :: String -> Effect Unit
+
+infixl 4 applyFlipped as <#>
+infixr 5 type Tuple as /\
+
+type role Proxy phantom

@@ -1,0 +1,27 @@
+module Main (main, Shape(..), area) where
+
+import Prelude
+import Data.Maybe (Maybe(..), fromMaybe)
+import Data.Map as Map
+import Data.Array hiding (head)
+
+main :: Effect Unit
+main = do
+  let x = 1
+  y <- pure 2
+  log $ if x > y then "bigger" else "smaller"
+
+sumBoth :: forall f. Apply f => f Int -> f Int -> f Int
+sumBoth a b = ado
+  x <- a
+  y <- b
+  in x + y
+
+describe :: Int -> String
+describe n = case n of
+  0 -> "zero"
+  _ | n < 0 -> "negative"
+    | otherwise -> "positive"
+  where
+    unused = true && not false
+id :: ∀ a. a -> a

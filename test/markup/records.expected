@@ -1,0 +1,11 @@
+<span class="hljs-title">origin</span> :: { <span class="hljs-attr">x</span> :: <span class="hljs-type">Int</span>, <span class="hljs-attr">y</span> :: <span class="hljs-type">Int</span> }
+<span class="hljs-title">origin</span> = { <span class="hljs-attr">x</span>: <span class="hljs-number">0</span>, <span class="hljs-attr">y</span>: <span class="hljs-number">0</span> }
+
+<span class="hljs-title">moved</span> = origin { <span class="hljs-attr">x</span> = <span class="hljs-number">5</span> }
+
+<span class="hljs-title">getX</span> :: <span class="hljs-keyword">forall</span> r. { <span class="hljs-attr">x</span> :: <span class="hljs-type">Int</span> | r } -&gt; <span class="hljs-type">Int</span>
+<span class="hljs-title">getX</span> = _.x
+
+<span class="hljs-title">nested</span> = { <span class="hljs-attr">outer</span>: { <span class="hljs-attr">inner</span>: <span class="hljs-string">&quot;value&quot;</span> }, <span class="hljs-attr">&quot;quoted label&quot;</span>: <span class="hljs-number">1</span> }
+
+<span class="hljs-title">compare&#x27;</span> a b = a.x == b.x &amp;&amp; { <span class="hljs-attr">x</span>: a.x == b.x }.x

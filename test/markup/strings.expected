@@ -1,0 +1,10 @@
+<span class="hljs-title">greeting</span> = <span class="hljs-string">&quot;Hello, World!&quot;</span>
+<span class="hljs-title">escaped</span> = <span class="hljs-string">&quot;Tab\tquote\&quot; backslash\\ and \x1F600&quot;</span>
+<span class="hljs-title">gap</span> = <span class="hljs-string">&quot;a long string <span class="hljs-char escape_">\
+      \</span>continued here&quot;</span>
+<span class="hljs-title">raw</span> = <span class="hljs-string">&quot;&quot;&quot;
+  Raw &quot;quotes&quot; and \n stay as they are.
+  &quot;&quot;&quot;</span>
+<span class="hljs-title">chars</span> = [<span class="hljs-string">&#x27;a&#x27;</span>, <span class="hljs-string">&#x27;<span class="hljs-char escape_">\n</span>&#x27;</span>, <span class="hljs-string">&#x27;<span class="hljs-char escape_">\&#x27;</span>&#x27;</span>, <span class="hljs-string">&#x27;<span class="hljs-char escape_">\x41</span>&#x27;</span>, <span class="hljs-string">&#x27; &#x27;</span>]
+<span class="hljs-title">go&#x27;</span> <span class="hljs-string">&#x27;a&#x27;</span> = <span class="hljs-string">&#x27;b&#x27;</span>
+<span class="hljs-title">go&#x27;&#x27;</span> x = x

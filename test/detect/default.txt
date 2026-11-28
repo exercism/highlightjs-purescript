@@ -1,0 +1,24 @@
+module Main where
+
+import Prelude
+import Data.Maybe (Maybe(..))
+import Effect (Effect)
+import Effect.Console (log)
+
+type Person = { name :: String, age :: Int }
+
+data Shape = Circle Number | Square Number
+
+derive instance eqShape :: Eq Shape
+
+greet :: forall r. { name :: String | r } -> String
+greet person = """Hello, """ <> person.name
+
+older :: Person -> Person
+older p = p { age = p.age + 1 }
+
+main :: Effect Unit
+main = do
+  log $ greet { name: "World", age: 1 }
+  let names = map _.name [ { name: "a" } ]
+  pure unit

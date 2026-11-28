@@ -1,0 +1,10 @@
+greeting = "Hello, World!"
+escaped = "Tab\tquote\" backslash\\ and \x1F600"
+gap = "a long string \
+      \continued here"
+raw = """
+  Raw "quotes" and \n stay as they are.
+  """
+chars = ['a', '\n', '\'', '\x41', ' ']
+go' 'a' = 'b'
+go'' x = x

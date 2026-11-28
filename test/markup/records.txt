@@ -1,0 +1,11 @@
+origin :: { x :: Int, y :: Int }
+origin = { x: 0, y: 0 }
+
+moved = origin { x = 5 }
+
+getX :: forall r. { x :: Int | r } -> Int
+getX = _.x
+
+nested = { outer: { inner: "value" }, "quoted label": 1 }
+
+compare' a b = a.x == b.x && { x: a.x == b.x }.x

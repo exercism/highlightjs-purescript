@@ -1,0 +1,37 @@
+<span class="hljs-keyword">module</span> Meetup
+  ( <span class="hljs-title">meetup</span>
+  , <span class="hljs-type">Week(..)</span>
+  ) <span class="hljs-keyword">where</span>
+
+<span class="hljs-keyword">import</span> Prelude
+<span class="hljs-keyword">import</span> Data.Array (<span class="hljs-title">catMaybes</span>, <span class="hljs-title">filter</span>, <span class="hljs-title">last</span>, (!!))
+<span class="hljs-keyword">import</span> Data.Date (<span class="hljs-type">Date</span>, <span class="hljs-type">Month</span>, <span class="hljs-type">Weekday</span>, <span class="hljs-type">Year</span>, <span class="hljs-title">day</span>, <span class="hljs-title">exactDate</span>, <span class="hljs-title">weekday</span>)
+<span class="hljs-keyword">import</span> Data.Enum (<span class="hljs-title">enumFromTo</span>, <span class="hljs-title">toEnum</span>)
+<span class="hljs-keyword">import</span> Data.Maybe (<span class="hljs-type">Maybe(..)</span>)
+
+<span class="hljs-class"><span class="hljs-keyword">data</span> <span class="hljs-type">Week</span> = <span class="hljs-type">First</span></span>
+          | <span class="hljs-type">Second</span>
+          | <span class="hljs-type">Third</span>
+          | <span class="hljs-type">Fourth</span>
+          | <span class="hljs-type">Last</span>
+          | <span class="hljs-type">Teenth</span>
+
+<span class="hljs-title">sat</span> :: <span class="hljs-type">Week</span> -&gt; <span class="hljs-type">Array</span> <span class="hljs-type">Date</span> -&gt; <span class="hljs-type">Maybe</span> <span class="hljs-type">Date</span>
+<span class="hljs-title">sat</span> <span class="hljs-type">First</span>  ds = ds !! <span class="hljs-number">0</span>
+<span class="hljs-title">sat</span> <span class="hljs-type">Second</span> ds = ds !! <span class="hljs-number">1</span>
+<span class="hljs-title">sat</span> <span class="hljs-type">Third</span>  ds = ds !! <span class="hljs-number">2</span>
+<span class="hljs-title">sat</span> <span class="hljs-type">Fourth</span> ds = ds !! <span class="hljs-number">3</span>
+<span class="hljs-title">sat</span> <span class="hljs-type">Last</span>   ds = last ds
+<span class="hljs-title">sat</span> <span class="hljs-type">Teenth</span> ds = <span class="hljs-keyword">do</span>
+  lot &lt;- toEnum <span class="hljs-number">13</span>
+  hit &lt;- toEnum <span class="hljs-number">19</span>
+  <span class="hljs-keyword">case</span> filter (day &gt;&gt;&gt; between lot hit) ds <span class="hljs-keyword">of</span>
+    [e] -&gt; pure e
+    _ -&gt; <span class="hljs-type">Nothing</span>
+
+<span class="hljs-title">meetup</span> :: <span class="hljs-type">Year</span> -&gt; <span class="hljs-type">Month</span> -&gt; <span class="hljs-type">Week</span> -&gt; <span class="hljs-type">Weekday</span> -&gt; <span class="hljs-type">Maybe</span> <span class="hljs-type">Date</span>
+<span class="hljs-title">meetup</span> y m w wd = enumFromTo bottom top
+                  # map (exactDate y m)
+                  # catMaybes
+                  # filter (\d -&gt; weekday d == wd)
+                  # sat w

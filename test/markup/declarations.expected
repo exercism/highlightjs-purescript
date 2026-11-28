@@ -1,0 +1,27 @@
+<span class="hljs-class"><span class="hljs-keyword">data</span> <span class="hljs-type">Shape</span> = <span class="hljs-type">Circle</span> <span class="hljs-type">Number</span> | <span class="hljs-type">Rectangle</span> <span class="hljs-type">Number</span> <span class="hljs-type">Number</span></span>
+
+<span class="hljs-class"><span class="hljs-keyword">newtype</span> <span class="hljs-type">Name</span> = <span class="hljs-type">Name</span> <span class="hljs-type">String</span></span>
+
+<span class="hljs-class"><span class="hljs-keyword">type</span> <span class="hljs-type">Point</span> = { <span class="hljs-attr">x</span> :: <span class="hljs-type">Number</span>, <span class="hljs-attr">y</span> :: <span class="hljs-type">Number</span> }</span>
+
+<span class="hljs-class"><span class="hljs-keyword">derive</span> <span class="hljs-keyword">instance</span> <span class="hljs-title">eqShape</span> :: <span class="hljs-type">Eq</span> <span class="hljs-type">Shape</span></span>
+<span class="hljs-class"><span class="hljs-keyword">derive</span> <span class="hljs-keyword">newtype</span> <span class="hljs-keyword">instance</span> <span class="hljs-title">showName</span> :: <span class="hljs-type">Show</span> <span class="hljs-type">Name</span></span>
+<span class="hljs-class"><span class="hljs-keyword">derive</span> <span class="hljs-keyword">instance</span> <span class="hljs-type">Ord</span> <span class="hljs-type">Shape</span></span>
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-type">Container</span> f <span class="hljs-keyword">where</span></span>
+  empty :: <span class="hljs-keyword">forall</span> a. f a
+
+<span class="hljs-class"><span class="hljs-keyword">instance</span> <span class="hljs-title">showShape</span> :: <span class="hljs-type">Show</span> <span class="hljs-type">Shape</span> <span class="hljs-keyword">where</span></span>
+  show (<span class="hljs-type">Circle</span> r) = <span class="hljs-string">&quot;Circle &quot;</span> &lt;&gt; show r
+  show _ = <span class="hljs-string">&quot;Rectangle&quot;</span>
+
+<span class="hljs-class"><span class="hljs-keyword">else</span> <span class="hljs-keyword">instance</span> <span class="hljs-title">fallback</span> :: <span class="hljs-type">Show</span> a =&gt; <span class="hljs-type">Pretty</span> a <span class="hljs-keyword">where</span></span>
+  pretty = show
+
+<span class="hljs-keyword">foreign</span> <span class="hljs-keyword">import</span> <span class="hljs-keyword">data</span> <span class="hljs-type">Window</span> :: <span class="hljs-type">Type</span>
+<span class="hljs-keyword">foreign</span> <span class="hljs-keyword">import</span> <span class="hljs-title">alert</span> :: <span class="hljs-type">String</span> -&gt; <span class="hljs-type">Effect</span> <span class="hljs-type">Unit</span>
+
+<span class="hljs-keyword">infixl</span> <span class="hljs-number">4</span> applyFlipped <span class="hljs-keyword">as</span> &lt;#&gt;
+<span class="hljs-keyword">infixr</span> <span class="hljs-number">5</span> <span class="hljs-keyword">type</span> <span class="hljs-type">Tuple</span> <span class="hljs-keyword">as</span> /\
+
+<span class="hljs-class"><span class="hljs-keyword">type</span> <span class="hljs-keyword">role</span> <span class="hljs-type">Proxy</span> <span class="hljs-keyword">phantom</span></span>

@@ -1,0 +1,48 @@
+<span class="hljs-keyword">module</span> Acronym
+  ( <span class="hljs-title">abbreviate</span>
+  ) <span class="hljs-keyword">where</span>
+
+<span class="hljs-keyword">import</span> Prelude
+
+<span class="hljs-keyword">import</span> Data.CodePoint.Unicode <span class="hljs-keyword">as</span> UChar
+<span class="hljs-keyword">import</span> Data.Foldable (<span class="hljs-title">foldl</span>)
+<span class="hljs-keyword">import</span> Data.List (<span class="hljs-type">List</span>)
+<span class="hljs-keyword">import</span> Data.List <span class="hljs-keyword">as</span> List
+<span class="hljs-keyword">import</span> Data.String (<span class="hljs-title">codePointFromChar</span>)
+<span class="hljs-keyword">import</span> Data.String <span class="hljs-keyword">as</span> String
+<span class="hljs-keyword">import</span> Data.String.CodeUnits (<span class="hljs-title">toCharArray</span>)
+
+<span class="hljs-title">abbreviate</span> :: <span class="hljs-type">String</span> -&gt; <span class="hljs-type">String</span>
+<span class="hljs-title">abbreviate</span> =
+  initials &lt;&lt;&lt; <span class="hljs-type">List</span>.fromFoldable &lt;&lt;&lt; toCharArray
+
+<span class="hljs-class"><span class="hljs-keyword">data</span> <span class="hljs-type">CharType</span></span>
+  = <span class="hljs-type">Upper</span>
+  | <span class="hljs-type">Lower</span>
+  | <span class="hljs-type">Space</span>
+  | <span class="hljs-type">Other</span>
+
+
+<span class="hljs-title">classify</span> :: <span class="hljs-type">Char</span> -&gt; <span class="hljs-type">CharType</span>
+<span class="hljs-title">classify</span> <span class="hljs-string">&#x27;-&#x27;</span> = <span class="hljs-type">Space</span>
+<span class="hljs-title">classify</span> <span class="hljs-string">&#x27; &#x27;</span> = <span class="hljs-type">Space</span>
+<span class="hljs-title">classify</span> c
+  | <span class="hljs-type">UChar</span>.isUpper (codePointFromChar c) = <span class="hljs-type">Upper</span>
+  | <span class="hljs-type">UChar</span>.isLower (codePointFromChar c) = <span class="hljs-type">Lower</span>
+  | otherwise = <span class="hljs-type">Other</span>
+
+
+<span class="hljs-title">initials</span> :: <span class="hljs-type">List</span> <span class="hljs-type">Char</span> -&gt; <span class="hljs-type">String</span>
+<span class="hljs-title">initials</span> =
+  <span class="hljs-keyword">let</span>
+    next <span class="hljs-type">Lower</span> <span class="hljs-type">Upper</span> = <span class="hljs-type">String</span>.singleton &lt;&lt;&lt; codePointFromChar
+    next <span class="hljs-type">Space</span> _     = <span class="hljs-type">String</span>.toUpper &lt;&lt;&lt; <span class="hljs-type">String</span>.singleton &lt;&lt;&lt; codePointFromChar
+    next _     _     = const <span class="hljs-string">&quot;&quot;</span>
+
+    step { acc, last } c =
+      <span class="hljs-keyword">let</span> charClass = classify c
+       <span class="hljs-keyword">in</span> { <span class="hljs-attr">acc</span>: acc &lt;&gt; next last charClass c
+          , <span class="hljs-attr">last</span>: charClass
+          }
+  <span class="hljs-keyword">in</span>
+    _.acc &lt;&lt;&lt; foldl step { <span class="hljs-attr">acc</span>: <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-attr">last</span>: <span class="hljs-type">Space</span> }

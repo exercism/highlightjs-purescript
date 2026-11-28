@@ -1,0 +1,38 @@
+<span class="hljs-keyword">module</span> Triangle
+  ( <span class="hljs-type">Triangle(Equilateral, Isosceles, Scalene)</span>
+  , <span class="hljs-title">triangleKind</span>
+  ) <span class="hljs-keyword">where</span>
+
+<span class="hljs-keyword">import</span> Prelude
+<span class="hljs-keyword">import</span> Data.Set <span class="hljs-keyword">as</span> Set
+<span class="hljs-keyword">import</span> Data.Either (<span class="hljs-type">Either(Left, Right)</span>)
+
+
+<span class="hljs-class"><span class="hljs-keyword">data</span> <span class="hljs-type">Triangle</span></span>
+  = <span class="hljs-type">Equilateral</span>
+  | <span class="hljs-type">Isosceles</span>
+  | <span class="hljs-type">Scalene</span>
+
+<span class="hljs-class"><span class="hljs-keyword">derive</span> <span class="hljs-keyword">instance</span> <span class="hljs-title">eqTriangle</span> :: <span class="hljs-type">Eq</span> <span class="hljs-type">Triangle</span></span>
+
+<span class="hljs-class"><span class="hljs-keyword">instance</span> <span class="hljs-title">showTriangle</span> :: <span class="hljs-type">Show</span> <span class="hljs-type">Triangle</span> <span class="hljs-keyword">where</span></span>
+  show <span class="hljs-type">Equilateral</span> = <span class="hljs-string">&quot;Equilateral&quot;</span>
+  show <span class="hljs-type">Isosceles</span> = <span class="hljs-string">&quot;Isosceles&quot;</span>
+  show <span class="hljs-type">Scalene</span> = <span class="hljs-string">&quot;Scalene&quot;</span>
+
+<span class="hljs-class"><span class="hljs-keyword">type</span> <span class="hljs-type">ErrorMsg</span> = <span class="hljs-type">String</span></span>
+
+
+<span class="hljs-title">triangleKind</span> :: <span class="hljs-type">Int</span> -&gt; <span class="hljs-type">Int</span> -&gt; <span class="hljs-type">Int</span> -&gt; <span class="hljs-type">Either</span> <span class="hljs-type">ErrorMsg</span> <span class="hljs-type">Triangle</span>
+<span class="hljs-title">triangleKind</span> x y z
+  | x &lt;= <span class="hljs-number">0</span> || y &lt;= <span class="hljs-number">0</span> || z &lt;= <span class="hljs-number">0</span> =
+      <span class="hljs-type">Left</span> <span class="hljs-string">&quot;Invalid lengths&quot;</span>
+
+  | x + y &lt;= z || x + z &lt;= y || y + z &lt;= x =
+      <span class="hljs-type">Left</span> <span class="hljs-string">&quot;Violates inequality&quot;</span>
+
+  | otherwise =
+      <span class="hljs-keyword">case</span> <span class="hljs-type">Set</span>.size $ <span class="hljs-type">Set</span>.fromFoldable [x, y, z] <span class="hljs-keyword">of</span>
+        <span class="hljs-number">1</span> -&gt; <span class="hljs-type">Right</span> <span class="hljs-type">Equilateral</span>
+        <span class="hljs-number">2</span> -&gt; <span class="hljs-type">Right</span> <span class="hljs-type">Isosceles</span>
+        _ -&gt; <span class="hljs-type">Right</span> <span class="hljs-type">Scalene</span>

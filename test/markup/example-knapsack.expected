@@ -1,0 +1,53 @@
+<span class="hljs-keyword">module</span> Knapsack
+  (<span class="hljs-title">maximumValue</span>
+  , <span class="hljs-type">Item</span>
+  ) <span class="hljs-keyword">where</span>
+
+<span class="hljs-keyword">import</span> Prelude
+<span class="hljs-keyword">import</span> Data.Array <span class="hljs-keyword">as</span> Array
+<span class="hljs-keyword">import</span> Data.Array(<span class="hljs-title">replicate</span>)
+<span class="hljs-keyword">import</span> Data.Maybe (<span class="hljs-type">Maybe(..)</span>)
+<span class="hljs-keyword">import</span> Effect.Exception.Unsafe (<span class="hljs-title">unsafeThrow</span>)
+
+<span class="hljs-class"><span class="hljs-keyword">type</span> <span class="hljs-type">Item</span> = </span>
+  { <span class="hljs-attr">value</span>  :: <span class="hljs-type">Int</span>
+  , <span class="hljs-attr">weight</span> :: <span class="hljs-type">Int</span>
+  }
+
+<span class="hljs-title">orThrow</span> :: <span class="hljs-type">Maybe</span> <span class="hljs-type">Int</span> -&gt; <span class="hljs-type">Int</span>
+<span class="hljs-title">orThrow</span> v = <span class="hljs-keyword">case</span> v <span class="hljs-keyword">of</span>
+              <span class="hljs-type">Nothing</span> -&gt; unsafeThrow <span class="hljs-string">&quot;no value&quot;</span>
+              (<span class="hljs-type">Just</span> v) -&gt; v
+
+<span class="hljs-title">findMaxValue</span> :: <span class="hljs-type">Item</span> -&gt; <span class="hljs-type">Int</span> -&gt; <span class="hljs-type">Array</span> <span class="hljs-type">Int</span> -&gt; <span class="hljs-type">Int</span>
+<span class="hljs-title">findMaxValue</span> { <span class="hljs-attr">value</span>: v, <span class="hljs-attr">weight</span>: w} cap prevRow 
+  | w &gt; cap = orThrow $ <span class="hljs-type">Array</span>.index prevRow cap
+  | otherwise = <span class="hljs-keyword">let</span>
+                  valueWithout = orThrow $ <span class="hljs-type">Array</span>.index prevRow cap
+                  valueWith = v + (orThrow $ <span class="hljs-type">Array</span>.index prevRow (cap - w))
+                <span class="hljs-keyword">in</span>
+                  <span class="hljs-keyword">if</span> valueWith &gt; valueWithout <span class="hljs-keyword">then</span>
+                      valueWith
+                  <span class="hljs-keyword">else</span>
+                      valueWithout
+
+<span class="hljs-title">findMaxValues</span> :: <span class="hljs-type">Array</span> <span class="hljs-type">Item</span> -&gt; <span class="hljs-type">Int</span> -&gt; <span class="hljs-type">Array</span> <span class="hljs-type">Int</span> -&gt; <span class="hljs-type">Int</span>
+<span class="hljs-title">findMaxValues</span> items index prevRow
+  | (<span class="hljs-type">Array</span>.length items) &lt;= index = orThrow $ <span class="hljs-type">Array</span>.last prevRow
+  | otherwise = <span class="hljs-keyword">let</span>
+                  item = <span class="hljs-keyword">case</span> <span class="hljs-type">Array</span>.index items index <span class="hljs-keyword">of</span>
+                            <span class="hljs-type">Nothing</span> -&gt; unsafeThrow <span class="hljs-string">&quot;no item&quot;</span>
+                            (<span class="hljs-type">Just</span> i) -&gt; i
+                <span class="hljs-keyword">in</span>
+                  <span class="hljs-keyword">let</span> 
+                    nextRow = <span class="hljs-type">Array</span>.mapWithIndex (\i _v -&gt; findMaxValue item i prevRow) prevRow
+                  <span class="hljs-keyword">in</span>
+                    findMaxValues items (index + <span class="hljs-number">1</span>) nextRow
+
+<span class="hljs-title">maximumValue</span> :: <span class="hljs-type">Array</span> <span class="hljs-type">Item</span> -&gt; <span class="hljs-type">Int</span> -&gt; <span class="hljs-type">Int</span>
+<span class="hljs-title">maximumValue</span> [] _capacity = <span class="hljs-number">0</span>
+<span class="hljs-title">maximumValue</span> items capacity = 
+  <span class="hljs-keyword">let</span>
+    initial = replicate (capacity + <span class="hljs-number">1</span>) <span class="hljs-number">0</span>
+  <span class="hljs-keyword">in</span>
+    findMaxValues items <span class="hljs-number">0</span> initial

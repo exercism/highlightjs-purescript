@@ -1,0 +1,4 @@
+<span class="hljs-title">ints</span> = [<span class="hljs-number">0</span>, <span class="hljs-number">42</span>, <span class="hljs-number">1_000_000</span>]
+<span class="hljs-title">floats</span> = [<span class="hljs-number">3.14</span>, <span class="hljs-number">0.25</span>, <span class="hljs-number">1.0e10</span>, <span class="hljs-number">6.02e-23</span>]
+<span class="hljs-title">hex</span> = <span class="hljs-number">0xFF</span>
+<span class="hljs-title">negative</span> = -<span class="hljs-number">5</span>
